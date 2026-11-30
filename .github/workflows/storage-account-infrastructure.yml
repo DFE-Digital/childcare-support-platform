@@ -11,6 +11,7 @@ on:
         options:
           - Dev
           - Test
+          - Prod
       terraform-version:
         required: false
         type: string
