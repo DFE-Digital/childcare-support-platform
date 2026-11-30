@@ -80,7 +80,7 @@ resource "azurerm_monitor_diagnostic_setting" "function-log-settings" {
 }
 
 resource "azurerm_monitor_diagnostic_setting" "frontdoor-log-settings" {
-  name                       = "${var.subscription_prefix}${var.environment_prefix}ds-${local.location_prefix}-frontdoor-log-settings-01"
+  name                       = "${var.subscription_prefix}${var.environment_prefix}ds-${local.location_prefix}-frontdoor-log-settings-${random_id.unique_suffix.hex}-01"
   target_resource_id         = azurerm_cdn_frontdoor_profile.frontdoor.id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.application-logs.id
 
@@ -94,7 +94,7 @@ resource "azurerm_monitor_diagnostic_setting" "frontdoor-log-settings" {
 }
 
 resource "azurerm_monitor_diagnostic_setting" "application-insights-log-settings" {
-  name                       = "${var.subscription_prefix}${var.environment_prefix}ds-${local.location_prefix}-app-insights-log-settings-01"
+  name                       = "${var.subscription_prefix}${var.environment_prefix}ds-${local.location_prefix}-app-insights-log-settings-${random_id.unique_suffix.hex}-01"
   target_resource_id         = azurerm_application_insights.application-insights.id
   log_analytics_workspace_id = azurerm_log_analytics_workspace.application-logs.id
 
@@ -255,7 +255,7 @@ resource "azurerm_consumption_budget_subscription" "subscription-budget" {
 
   time_period {
     # Start date must be the first of a month, end date defaults to +10 years when not specified
-    start_date = "2026-09-01T00:00:00Z"
+    start_date = "2026-11-01T00:00:00Z"
   }
 
   notification {
